@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+// Widget
+import '../widget/chat_bubble.dart';
 // Util
 import '../util/constant/app_constant.dart';
+// Logic
+import '../logic/chat_logic.dart';
 
 
 class ChatScreen extends StatefulWidget 
@@ -38,6 +42,9 @@ class _ChatScreenState extends State<ChatScreen>
     )
    ),
 
+   // Body
+   body : ChatBubble(),
+
    // BottomNavigationBar
    bottomNavigationBar : 
    Padding
@@ -53,6 +60,7 @@ class _ChatScreenState extends State<ChatScreen>
        child : 
        TextField
        (
+        controller : ChatLogic.messageController,
         decoration : 
         InputDecoration
         (
