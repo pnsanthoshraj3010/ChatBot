@@ -1,12 +1,28 @@
 import 'package:flutter/material.dart';
 // Screen
 import 'screen/chat_screen.dart';
+// FireBase
+import 'firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 // Util
 import 'util/constant/route_constant.dart';
 
 
-void main()
-{
+Future<void> main() async {
+ WidgetsFlutterBinding.ensureInitialized();
+ await Firebase.initializeApp
+ (
+  options : DefaultFirebaseOptions.currentPlatform,
+ );
+ await FirebaseAppCheck.instance.activate
+ (
+  providerWeb : WebDebugProvider
+  (
+   debugToken : "App Check Debug Token"
+  )
+ );
+  
  runApp(const MyApp());
 }
 
