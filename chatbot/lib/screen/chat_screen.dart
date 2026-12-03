@@ -119,9 +119,10 @@ class _ChatScreenState extends State<ChatScreen>
          color : ColorConstant.grey
         ),
         onPressed : 
-        ()
+        () async
         {
-              
+         await ChatLogic.sendMessage();
+         setState(() {});
         },
        ),
       ),
